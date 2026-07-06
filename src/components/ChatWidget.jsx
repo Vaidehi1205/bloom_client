@@ -9,7 +9,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: 'Hello! I am your Bloom Gemini Assistant. I can answer questions about your cycle phases, share wellness tips, or adjust your weekly workout and nutrition plan (e.g. "I\'m too tired this week, adapt my workouts"). How can I help you today?'
+      content: 'Hello! I am your Bloom Assistant. I can answer questions about your cycle phases, share wellness tips, or adjust your weekly workout and nutrition plan (e.g. "I\'m too tired this week, adapt my workouts"). How can I help you today?'
     }
   ]);
   const [inputText, setInputText] = useState('');
@@ -176,7 +176,7 @@ export default function ChatWidget() {
         ) : (
           <div className="flex items-center gap-1.5">
             <MessageSquare className="h-6 w-6 group-hover:rotate-12 transition-transform duration-300" />
-            {!isOpen && <span className="font-bold text-sm hidden md:inline px-1">Bloom Gemini</span>}
+            {!isOpen && <span className="font-bold text-sm hidden md:inline px-1">Bloom</span>}
           </div>
         )}
       </button>

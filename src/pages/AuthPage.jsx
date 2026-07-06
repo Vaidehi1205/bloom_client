@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../App';
 import { Mail, Lock, AlertCircle, Loader2 } from 'lucide-react';
+import { apiUrl } from '../api';
 
 export default function AuthPage({ isSignup }) {
   const { login } = useContext(AuthContext);
@@ -40,7 +41,7 @@ export default function AuthPage({ isSignup }) {
 
     try {
       const endpoint = isSignup ? 'signup' : 'login';
-      const res = await fetch(`http://localhost:5000/api/auth/${endpoint}`, {
+      const res = await fetch(apiUrl(`/api/auth/${endpoint}`), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

@@ -27,7 +27,17 @@ export default function CycleTracker() {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const logsData = await logsRes.json();
-      setCycleLogs(logsData);
+      // Backend should return an array, but we harden the UI against unexpected shapes.
+      if (Array.isArray(logsData)) {
+        setCycleLogs(logsData);
+      } else if (Array.isArray(logsData?.rows)) {
+        setCycleLogs(logsData.rows);
+      } else if (Array.isArray(logsData?.data)) {
+        setCycleLogs(logsData.data);
+      } else {
+        setCycleLogs([]);
+      }
+
 
       // 2. Fetch predictions
       const predRes = await fetch('http://localhost:5000/api/predictions', {

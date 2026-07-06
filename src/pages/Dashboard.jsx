@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AuthContext } from '../App';
 import { useTranslation } from 'react-i18next';
 import { Sparkles, Calendar, Utensils, Droplet, Activity, Moon, Smile, Heart, AlertTriangle, X } from 'lucide-react';
+import { apiUrl } from '../api';
 
 export default function Dashboard() {
   const { token, user } = useContext(AuthContext);
@@ -108,7 +109,7 @@ export default function Dashboard() {
 
       const todayStr = new Date().toISOString().split('T')[0];
 
-      const res = await fetch('http://localhost:5000/api/daily-logs', {
+      const res = await fetch(apiUrl('/api/daily-logs'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -142,7 +143,7 @@ export default function Dashboard() {
   // Dismiss notification
   const handleDismissNotification = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/notifications/${id}`, {
+      await fetch(apiUrl(`/api/notifications/${id}`), {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });

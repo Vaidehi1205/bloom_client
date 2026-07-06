@@ -18,7 +18,7 @@ export default function NavBar() {
 
     if (token) {
       try {
-        await fetch('http://localhost:5000/api/settings/locale', {
+        await fetch(apiUrl('/api/settings/locale'), {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
