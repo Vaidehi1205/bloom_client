@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* IMPORTANT: Adjust these hex colors to match your original tailwind.config.js values */
+  --color-bloom-bg: #fdfbf7;
+  --color-bloom-charcoal: #2d2d2d;
+  --color-bloom-pink: #fbcfe8;
+  --color-bloom-peach: #fff5f5;
+  --color-bloom-tan: #e5d5c5;
+}
+
+@utility bloom-card {
+  background-color: var(--color-bloom-peach);
+  border: 1px solid color-mix(in srgb, var(--color-bloom-tan) 40%, transparent);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+@utility bloom-btn-primary {
+  background-color: var(--color-bloom-tan);
+  color: var(--color-bloom-charcoal);
+  font-weight: 600;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-bloom-tan);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+
+  &:hover {
+    background-color: var(--color-bloom-pink);
+    border-color: var(--color-bloom-pink);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-bloom-pink) 50%, transparent);
+  }
+}
+
+@utility bloom-btn-secondary {
+  background-color: transparent;
+  color: var(--color-bloom-charcoal);
+  font-weight: 600;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-bloom-tan) 60%, transparent);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-bloom-pink) 20%, transparent);
+    border-color: var(--color-bloom-tan);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-bloom-pink) 20%, transparent);
+  }
+}
+
+@utility bloom-badge {
+  background-color: color-mix(in srgb, var(--color-bloom-pink) 60%, transparent);
+  color: var(--color-bloom-charcoal);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--color-bloom-pink);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bloom-bg);
+    color: var(--color-bloom-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+  }
+
+  body *::selection {
+    background-color: color-mix(in srgb, var(--color-bloom-pink) 50%, transparent);
+    color: var(--color-bloom-charcoal);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-bloom-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--color-bloom-tan) 60%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-bloom-tan);
+}
+
+/* Cycle ring animation */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 3s infinite ease-in-out;
+}
